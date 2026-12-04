@@ -6,7 +6,7 @@
 
 | ID | Descrição |
 | --- | --- |
-| RF01 | Permitir o cadastro de usuários no sistema. |
+| RF01 | Permitir o cadastro de usuários no sistema e o cadastro de pacientes com ou sem conta própria (com vínculo posterior de conta). |
 | RF02 | Permitir que um usuário atue como paciente, cuidador ou ambos. |
 | RF03 | Permitir que pacientes concedam e revoguem autorizações de acompanhamento aos cuidadores. |
 | RF04 | Permitir que pacientes e cuidadores autorizados consultem os respectivos tratamentos, prescrições e orientações prescritas. |
@@ -43,7 +43,7 @@
 
 | ID | Descrição |
 | --- | --- |
-| RF18 | Emitir lembretes aos pacientes referentes às doses programadas. |
+| RF18 | Emitir lembretes aos pacientes e cuidadores autorizados referentes às doses programadas. |
 
 ##  Requisitos não funcionais (RNF)
 
