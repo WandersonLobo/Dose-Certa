@@ -76,3 +76,81 @@ Amostra fictícia para popular as 12 tabelas do esquema derivado de `docs/MER.md
 | 4 | 4 | 2026-10-04 | Dr. Rafael Moura | CRM-CE 30112 | Reavaliar após 90 dias | 4 |
 | 5 | 5 | 2026-12-05 | Dr. Marcos Vieira | CRM-CE 20871 | Completar os 7 dias mesmo com melhora | 3 |
 | 6 | 3 | 2026-11-10 | NULL | NULL | Receita sem identificação do profissional | 2 |
+
+### 1.7 `ITEM_PRESCRICAO`
+
+| id_item | id_prescricao | id_medicamento | doses_geradas_ate |
+|---|---|---|---|
+| 1 | 1 | 1 | 2026-12-14 |
+| 2 | 2 | 5 | 2026-11-12 |
+| 3 | 3 | 2 | 2026-12-14 |
+| 4 | 4 | 4 | 2026-11-27 |
+| 5 | 5 | 3 | 2026-12-11 |
+| 6 | 6 | 5 | 2026-12-14 |
+| 7 | 3 | 2 | 2026-12-14 |
+
+### 1.8 `ORIENTACAO` (chave composta `id_item`, `numero_versao`)
+
+| id_item | numero_versao | quantidade_dose | unidade | intervalo_dias | data_inicio_uso | data_fim_uso | data_hora_registro | motivo_alteracao | id_usuario_registro |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | 1 | comprimido | 1 | 2026-09-16 | 2026-11-04 | 2026-09-16 08:10 | NULL | 1 |
+| 1 | 2 | 1 | comprimido | 1 | 2026-11-05 | NULL | 2026-11-05 19:40 | Horário alterado para a noite por orientação médica | 2 |
+| 2 | 1 | 1 | cápsula | 1 | 2026-10-01 | 2026-11-12 | 2026-10-01 07:30 | NULL | 1 |
+| 3 | 1 | 1 | comprimido | 1 | 2026-10-06 | NULL | 2026-10-06 09:00 | NULL | 2 |
+| 4 | 1 | 1 | comprimido | 1 | 2026-10-04 | 2027-01-04 | 2026-10-04 18:20 | NULL | 4 |
+| 5 | 1 | 1 | comprimido | 1 | 2026-12-05 | 2026-12-11 | 2026-12-05 17:45 | NULL | 3 |
+| 6 | 1 | 1 | cápsula | 1 | 2026-11-10 | NULL | 2026-11-10 10:15 | NULL | 2 |
+| 7 | 1 | 1 | comprimido | 1 | 2026-10-06 | NULL | 2026-10-06 09:05 | NULL | 2 |
+
+### 1.9 `HORARIO_ORIENTACAO` (chave composta `id_item`, `numero_versao`, `hora`)
+
+| id_item | numero_versao | hora |
+|---|---|---|
+| 1 | 1 | 08:00 |
+| 1 | 2 | 20:00 |
+| 2 | 1 | 06:30 |
+| 3 | 1 | 08:00 |
+| 4 | 1 | 21:00 |
+| 5 | 1 | 08:00 |
+| 5 | 1 | 20:00 |
+| 6 | 1 | 07:00 |
+| 7 | 1 | 20:00 |
+
+### 1.10 `DOSE`
+
+| id_dose | id_item | numero_versao | data_hora_prevista | status |
+|---|---|---|---|---|
+| 1 | 1 | 2 | 2026-12-07 20:00 | tomada |
+| 2 | 1 | 2 | 2026-12-08 20:00 | programada |
+| 3 | 3 | 1 | 2026-12-07 08:00 | tomada_com_atraso |
+| 4 | 7 | 1 | 2026-12-07 20:00 | esquecida |
+| 5 | 5 | 1 | 2026-12-08 08:00 | adiada |
+| 6 | 5 | 1 | 2026-12-08 20:00 | programada |
+| 7 | 4 | 1 | 2026-11-21 21:00 | cancelada |
+| 8 | 2 | 1 | 2026-11-12 06:30 | tomada |
+| 9 | 6 | 1 | 2026-12-08 07:00 | tomada |
+| 10 | 1 | 1 | 2026-11-04 08:00 | tomada |
+
+### 1.11 `REGISTRO_DOSE`
+
+| id_registro | id_dose | tipo | data_hora_evento | data_hora_administracao | novo_horario | id_usuario |
+|---|---|---|---|---|---|---|
+| 1 | 1 | tomada | 2026-12-07 20:05 | 2026-12-07 20:02 | NULL | 1 |
+| 2 | 3 | tomada | 2026-12-07 10:25 | 2026-12-07 10:20 | NULL | 2 |
+| 3 | 4 | esquecida | 2026-12-07 22:00 | NULL | NULL | NULL (sistema) |
+| 4 | 5 | adiada | 2026-12-08 08:10 | NULL | 2026-12-08 10:00 | 3 |
+| 5 | 5 | adiada | 2026-12-08 10:05 | NULL | 2026-12-08 12:00 | 3 |
+| 6 | 8 | tomada | 2026-11-12 06:40 | 2026-11-12 06:35 | NULL | 1 |
+| 7 | 9 | tomada | 2026-12-08 07:12 | 2026-12-08 07:10 | NULL | 2 |
+| 8 | 10 | tomada | 2026-11-04 08:20 | 2026-11-04 08:15 | NULL | 1 |
+
+### 1.12 `LEMBRETE`
+
+| id_lembrete | id_dose | id_usuario_destinatario | data_hora_envio | canal | status_envio |
+|---|---|---|---|---|---|
+| 1 | 2 | 1 | 2026-12-08 19:45 | push | pendente |
+| 2 | 2 | 2 | 2026-12-08 19:45 | push | pendente |
+| 3 | 4 | 2 | 2026-12-07 22:30 | push | enviado |
+| 4 | 5 | 3 | 2026-12-08 07:50 | sms | falhou |
+| 5 | 5 | 3 | 2026-12-08 09:55 | push | enviado |
+| 6 | 6 | 3 | 2026-12-08 19:45 | push | pendente |
